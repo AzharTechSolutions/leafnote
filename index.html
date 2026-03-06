@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Leafnote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian:      #0C0C0F;
+      --surface0:      #131316;
+      --surface1:      #1A1A1F;
+      --surface2:      #222228;
+      --border:        #2E2E38;
+      --border-soft:   #1E1E26;
+      --ink-primary:   #F2EDE4;
+      --ink-secondary: #B8B0A4;
+      --ink-tertiary:  #7A7468;
+      --ink-disabled:  #3E3C3A;
+      --amber:         #E8A44A;
+      --amber-glow:    #FFCC77;
+      --amber-dim:     #3D2C14;
+      --amber-surface: #1E160A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--ink-secondary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Ambient glow ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,164,74,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 12, 15, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0 40px;
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--amber-glow), var(--amber));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 4px 16px rgba(232,164,74,0.3);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-text span:first-child { color: var(--ink-primary); }
+    .logo-text span:last-child  { color: var(--amber); }
+
+    .last-updated {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-disabled);
+      letter-spacing: 0.5px;
+      background: var(--surface1);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 72px 40px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-tertiary);
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    .hero-divider {
+      margin-top: 48px;
+      height: 1px;
+      background: linear-gradient(to right, var(--amber), transparent);
+      opacity: 0.4;
+    }
+
+    /* ── Main content ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Summary cards ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 48px 0;
+    }
+
+    .summary-card {
+      background: var(--surface1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .summary-card:hover { border-color: rgba(232,164,74,0.3); }
+
+    .summary-card .card-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .summary-card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+      letter-spacing: -0.1px;
+    }
+
+    .summary-card p {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      line-height: 1.55;
+    }
+
+    /* ── Sections ── */
+    .section {
+      margin-top: 56px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .section-number {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .section p {
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      background: var(--amber-surface);
+      border: 1px solid rgba(232,164,74,0.2);
+      border-left: 3px solid var(--amber);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .highlight-box strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* ── List ── */
+    .policy-list {
+      list-style: none;
+      margin: 16px 0;
+    }
+
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .policy-list li:last-child { border-bottom: none; }
+
+    .policy-list li::before {
+      content: '—';
+      color: var(--amber);
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Contact box ── */
+    .contact-box {
+      margin-top: 64px;
+      background: var(--surface1);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      font-size: 14px;
+      color: var(--ink-tertiary);
+      margin-bottom: 24px;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--amber-glow), var(--amber));
+      color: var(--obsidian);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: -0.2px;
+      box-shadow: 0 8px 24px rgba(232,164,74,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .contact-email:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(232,164,74,0.45);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 32px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-inner p {
+      font-size: 12px;
+      color: var(--ink-disabled);
+    }
+
+    .footer-inner p span { color: var(--amber); }
+
+    /* ── Animation ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero        { animation: fadeUp 0.6s ease both; }
+    .summary-grid{ animation: fadeUp 0.6s 0.1s ease both; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header { padding: 0 20px; }
+      .hero  { padding: 48px 20px 40px; }
+      main   { padding: 0 20px 60px; }
+      footer { padding: 24px 20px; }
+      .contact-box { padding: 24px 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#">
+        <div class="logo-icon">🍃</div>
+        <div class="logo-text">
+          <span>Leaf</span><span>note</span>
+        </div>
+      </a>
+      <span class="last-updated">Updated March 2026</span>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <span class="hero-label">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p class="hero-sub">
+      We built Leafnote with a simple principle — your notes belong to you,
+      and only you. Here is exactly how we handle your data.
+    </p>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- ── Main ── -->
+  <main>
+
+    <!-- Summary cards -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="card-icon">🔒</div>
+        <h3>Fully Offline</h3>
+        <p>All notes stored locally on your device. No cloud sync.</p>
+      </div>
+      <div class="summary-card">
+        <div class="card-icon">🚫</div>
+        <h3>No Data Collected</h3>
+        <p>We do not collect, store, or transmit any personal data.</p>
+      </div>
+      <div class="summary-card">
+        <div class="card-icon">📵</div>
+        <h3>No Ads Ever</h3>
+        <p>No advertising, no trackers, no third-party analytics.</p>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="section">
+      <div class="section-number">01</div>
+      <h2>Introduction</h2>
+      <p>
+        Welcome to Leafnote. This Privacy Policy describes how Leafnote
+        ("we", "our", or "the app") handles information when you use our
+        mobile application available on the Google Play Store.
+      </p>
+      <p>
+        By using Leafnote, you agree to the practices described in this policy.
+        If you do not agree, please discontinue use of the application.
+      </p>
+    </div>
+
+    <!-- 2 -->
+    <div class="section">
+      <div class="section-number">02</div>
+      <h2>Information We Collect</h2>
+      <div class="highlight-box">
+        <strong>The short answer:</strong> We collect nothing.
+        Leafnote operates entirely offline and does not transmit any data
+        to us or any third party.
+      </div>
+      <p>
+        Leafnote does not collect, process, or store any personally
+        identifiable information. All data you create within the app —
+        including your notes, titles, and preferences — is stored exclusively
+        on your device using local storage (Hive database).
+      </p>
+    </div>
+
+    <!-- 3 -->
+    <div class="section">
+      <div class="section-number">03</div>
+      <h2>How Your Data Is Stored</h2>
+      <p>
+        All notes and app data are saved locally on your device using
+        an encrypted offline database. This data never leaves your device
+        and is never accessible to us.
+      </p>
+      <ul class="policy-list">
+        <li>Notes are stored in a local Hive database on your device</li>
+        <li>No internet connection is required to use Leafnote</li>
+        <li>No data is uploaded to any server at any time</li>
+        <li>Uninstalling the app permanently removes all stored data</li>
+        <li>We have no ability to recover deleted notes or data</li>
+      </ul>
+    </div>
+
+    <!-- 4 -->
+    <div class="section">
+      <div class="section-number">04</div>
+      <h2>Third-Party Services</h2>
+      <p>
+        Leafnote does not integrate with any third-party analytics, advertising,
+        or data collection services. We do not use:
+      </p>
+      <ul class="policy-list">
+        <li>Google Analytics or Firebase Analytics</li>
+        <li>Facebook SDK or any social tracking pixels</li>
+        <li>Crashlytics or remote crash reporting tools</li>
+        <li>Any advertising networks or ad SDKs</li>
+        <li>Any cloud storage or sync services</li>
+      </ul>
+      <p>
+        The only external resource the app may request is Google Fonts for
+        typography rendering. This is a standard font delivery service and
+        does not involve any personal data.
+      </p>
+    </div>
+
+    <!-- 5 -->
+    <div class="section">
+      <div class="section-number">05</div>
+      <h2>Permissions</h2>
+      <p>
+        Leafnote requests only the minimum permissions necessary to function.
+        Below is a complete list of permissions and why they are used:
+      </p>
+      <ul class="policy-list">
+        <li>
+          <strong style="color: var(--ink-primary);">Internet</strong> —
+          Required only to load Google Fonts for the app interface typography.
+          Not used to transmit your data.
+        </li>
+      </ul>
+      <p>
+        We do not request access to your camera, microphone, contacts,
+        location, or any other sensitive device features.
+      </p>
+    </div>
+
+    <!-- 6 -->
+    <div class="section">
+      <div class="section-number">06</div>
+      <h2>Children's Privacy</h2>
+      <p>
+        Leafnote is suitable for users of all ages. Because we collect no
+        personal data whatsoever, there are no special risks to children's
+        privacy. We do not knowingly collect any information from anyone,
+        including children under the age of 13.
+      </p>
+    </div>
+
+    <!-- 7 -->
+    <div class="section">
+      <div class="section-number">07</div>
+      <h2>Your Rights</h2>
+      <p>
+        Since Leafnote collects no personal data, there is nothing for us
+        to access, modify, or delete on our end. You are in complete control
+        of your data at all times:
+      </p>
+      <ul class="policy-list">
+        <li>Delete individual notes directly within the app</li>
+        <li>Uninstall the app to permanently erase all data from your device</li>
+        <li>Your data is never shared with anyone — there is nothing to request</li>
+      </ul>
+    </div>
+
+    <!-- 8 -->
+    <div class="section">
+      <div class="section-number">08</div>
+      <h2>Changes to This Policy</h2>
+      <p>
+        If we update this Privacy Policy, we will revise the "Last Updated"
+        date at the top of this page. We encourage you to review this policy
+        periodically. Continued use of Leafnote after any changes constitutes
+        your acceptance of the updated policy.
+      </p>
+      <p>
+        Any future changes will maintain our core commitment: your notes
+        stay on your device and your privacy is never compromised.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-box">
+      <h2>Have a question?</h2>
+      <p>If you have any questions about this Privacy Policy, we're here to help.</p>
+      <a class="contact-email" href="mailto:privacy@leafnote.app">
+        ✉ privacy@leafnote.app
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 <span>Leafnote</span>. All rights reserved.</p>
+      <p>Effective date: <span>March 1, 2026</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>
